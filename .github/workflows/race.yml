@@ -1,0 +1,21 @@
+# The CI race (Wheelmachine against GitHub's own runners): the same tests our CI runs for this repository, on GitHub's
+# standard Linux runner, with GitHub's own caching as a project would set it up.
+name: race
+on:
+  push:
+    branches: ["race", "race-*"]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package.json
+      - name: Install
+        run: npm install --ignore-scripts
+      - name: Test
+        run: npm run unit
