@@ -1058,3 +1058,4 @@ module.exports.LogController = LogController
 module.exports.fastify = fastify
 module.exports.default = fastify
 // race: warm, one source file changed, 3 Dec
+// race: warm, one source file changed, alone, 3 Dec
